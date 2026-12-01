@@ -9,7 +9,10 @@ def attention(q, k, v):
     q, k, v: (batch, heads, tokens, d_head). Returns (batch, heads, tokens, d_head).
     """
     # TODO-A (attention): write your code here (see README).
-    raise NotImplementedError("TODO-A (attention)")
+    d_head = q.shape[-1]
+    scores = (q @ k.transpose(-2, -1)) / math.sqrt(d_head)
+    weights = torch.softmax(scores, dim=-1)
+    return weights @ v
 
 
 class SelfAttention(nn.Module):
